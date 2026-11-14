@@ -2,10 +2,10 @@ from django.db import models
 from django.db.models import Model
 
 from apps.cycles.models import Cycle
+from apps.journals.models import JournalPost
+from apps.ktbtracker.models import BeltRank, Status
 from apps.users.models import User
 from config import settings
-from apps.ktbtracker.models import BeltRank, Status
-from apps.journals.models import JournalPost
 
 
 class Candidate(models.Model):
@@ -37,6 +37,7 @@ class Candidate(models.Model):
     modified = models.DateTimeField(blank=True, null=True)
     modified_by = models.IntegerField(null=True)
     # -- ORM Relationships --
+    # tracking = models.ManyToManyField(Tracking, through="Tracking", related_name="candidates")
     cycle = models.ForeignKey(Cycle, models.DO_NOTHING, related_name="candidates")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, models.DO_NOTHING, related_name="candidates")
 
@@ -59,7 +60,9 @@ class Candidate(models.Model):
 
     @property
     def get_last_journaled_display(self) -> str:
-        return JournalPost.objects.filter(created_by=self.user_id).order_by("-created").first().created.strftime("%Y-%m-%d") \
+        return (JournalPost.objects.filter(created_by=self.user_id)
+                .order_by("-created")
+                .first().created.strftime("%Y-%m-%d")) \
             if JournalPost.objects.filter(created_by=self.user_id).exists() else "-"
 
     @property

@@ -52,10 +52,10 @@ class JournalsListView(ListView):
 
         # Cache (or clear) the selected cycle in the session for use in other views
         if self.request.GET.get("cycle") not in [None, "", "0"]:
-            self.request.session["_cycle_id"] = int(self.request.GET.get("cycle", 0))
+            self.request.session["_cycle"] = int(self.request.GET.get("cycle", 0))
         elif self.request.GET.get("cycle") in ["", "0"]:
-            self.request.session.pop("_cycle_id", None)
-        context["selected_cycle"] = self.request.GET.get("cycle") or self.request.session.get("_cycle_id")
+            self.request.session.pop("_cycle", None)
+        context["selected_cycle"] = self.request.GET.get("cycle") or self.request.session.get("_cycle")
 
         # For full page (non-HTMX) requests, add pagination info to context
         if not self.request.htmx:
@@ -82,12 +82,14 @@ class JournalsEditView(UpdateView):
     @debug
     def get_initial(self):
         initial = super().get_initial()
-        initial["content"] = BeautifulSoup(self.object.content, "html.parser").get_text(separator="\n", strip=True)
+        initial["content"] = (BeautifulSoup(self.object.content, "html.parser")
+                              .get_text(separator="\n", strip=True))
         return initial
 
     @debug
     def form_valid(self, form: JournalForm) -> HttpResponse:
-        form.instance.content = BeautifulSoup(form.instance.content, "html.parser").get_text(separator="\n", strip=True)
+        form.instance.content = (BeautifulSoup(form.instance.content, "html.parser")
+                                 .get_text(separator="\n", strip=True))
         form.instance.modified = datetime.datetime.now(datetime.UTC)
         form.instance.modified_by = self.request.user.id
         self.object = form.save()

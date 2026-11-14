@@ -314,7 +314,7 @@ LOGGING = {
             "propagate": False,
         },
         "django.db": {
-            "level": "DEBUG" if DEBUG else "ERROR",
+            "level": "DEBUG" if DEBUG else "DEBUG",
             "formatter": "verbose",
             "handlers": ["file"],
             "propagate": False,

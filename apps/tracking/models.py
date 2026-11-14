@@ -83,7 +83,7 @@ class TrackingFields:
 
 @dataclass
 class TrackingStatistics:
-    candidate: 'Candidate'
+    candidate: 'Candidate | None'
     cycle_week: CycleWeek | None = None
     overall: float = 0.0
     totals: TrackingFields = dataclasses.field(default_factory=TrackingFields)
@@ -97,7 +97,7 @@ class TrackingStatistics:
         if not self.candidate:
             return
 
-        eligible_names = [e for e in TRACKING_NAMES.keys() if getattr(self.candidate.cycle, e, 0) > 0]
+        eligible_names = [e for e in TRACKING_NAMES if getattr(self.candidate.cycle, e, 0) > 0]
         start_date = self.cycle_week.start if self.cycle_week else self.candidate.cycle.cycle_start
         end_date = self.cycle_week.end if self.cycle_week else self.candidate.cycle.cycle_end
         candidate_tracking = Tracking.objects.select_related("candidate").filter(
@@ -115,7 +115,8 @@ class TrackingStatistics:
             else:
                 setattr(self.statistics, name, 0)
 
-        self.overall = sum([getattr(self.statistics, name, 0) for name in eligible_names]) / len(eligible_names) if len(eligible_names) > 0 else 0.0
+        self.overall = sum([getattr(self.statistics, name, 0) for name in eligible_names]) / len(eligible_names) \
+            if len(eligible_names) > 0 else 0.0
 
 
 @dataclass
