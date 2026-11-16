@@ -20,6 +20,10 @@ class RequirementsConfig:
 
 
 class Requirements(Enum):
+    JOURNALS = RequirementsConfig(
+        _("Journals"),
+        _("dream_team")
+    )
     # --- Physical Requirements ---
     BURPEES = RequirementsConfig(
         _("Burpees"),
@@ -99,10 +103,6 @@ class Requirements(Enum):
         _("dream_team")
     )
     # --- Other Requirements ---
-    JOURNALS = RequirementsConfig(
-        _("Journals"),
-        _("dream_team")
-    )
     LEADERSHIP = RequirementsConfig(
         _("Lead Class/Activity"),
         _("dream_team")

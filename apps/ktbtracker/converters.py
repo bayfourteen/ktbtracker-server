@@ -9,4 +9,6 @@ class DateConverter:
 
     def to_url(self, value):
         # Converts the date object back into a string for reverse()
+        if not value:
+            return None
         return value.strftime('%Y-%m-%d')

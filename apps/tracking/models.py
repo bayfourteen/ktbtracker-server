@@ -4,9 +4,12 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from django.db import models
+from django.db.models import Count
+from django.db.models.functions import TruncDate
 
 from apps.candidates.models import Candidate
 from apps.cycles.models import CycleWeek
+from apps.journals.models import JournalPost
 from apps.ktbtracker.models import Requirements
 from apps.ktbtracker.utils import debug
 
@@ -100,9 +103,22 @@ class TrackingStatistics:
         eligible_names = [e for e in TRACKING_NAMES if getattr(self.candidate.cycle, e, 0) > 0]
         start_date = self.cycle_week.start if self.cycle_week else self.candidate.cycle.cycle_start
         end_date = self.cycle_week.end if self.cycle_week else self.candidate.cycle.cycle_end
-        candidate_tracking = Tracking.objects.select_related("candidate").filter(
-            candidate__id=self.candidate.id or 0,
-            tracking_date__range=(start_date, end_date + timedelta(days=1))
+        candidate_tracking = (
+            Tracking.objects.select_related("candidate")
+            .filter(
+                candidate__id=self.candidate.id or 0,
+                tracking_date__range=(start_date, end_date + timedelta(days=1))
+            )
+        )
+        journals_total = (
+            JournalPost.objects.filter(
+                created_by=self.candidate.user_id,
+                created__date__range=(start_date, end_date + timedelta(days=1))
+            )
+            .annotate(tracking_date=TruncDate("created"))
+            .values("tracking_date")
+            .distinct()
+            .count()
         )
 
         # Calculate the multiplication factor between 0.0 and 1.0 based on the date range of the statistics
@@ -114,6 +130,10 @@ class TrackingStatistics:
                 setattr(self.statistics, name, getattr(self.totals, name, 0) / (getattr(self.candidate.cycle, name) * factor))
             else:
                 setattr(self.statistics, name, 0)
+
+        # Handle journals separately (to avoid complicated SQL)
+        self.totals.journals = journals_total
+        self.statistics.journals = journals_total / (50 * factor)
 
         self.overall = sum([getattr(self.statistics, name, 0) for name in eligible_names]) / len(eligible_names) \
             if len(eligible_names) > 0 else 0.0

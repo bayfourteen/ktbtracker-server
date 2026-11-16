@@ -1,11 +1,11 @@
 import logging
 from collections import defaultdict
-from datetime import date, datetime, timedelta, time, timezone, tzinfo
+from datetime import date, datetime, time, timedelta, timezone, tzinfo
 from functools import cached_property
 from zoneinfo import ZoneInfo
 
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import QuerySet, Count, Q
+from django.db.models import Count, Q, QuerySet
 from django.db.models.functions import TruncDate
 from django.forms.models import model_to_dict
 from django.http import Http404
@@ -15,13 +15,13 @@ from django.views import View
 from django.views.generic import FormView, ListView, UpdateView
 from django_htmx.http import HttpResponseClientRefresh, trigger_client_event
 
-from apps.tracking.forms import TrackingForm
 from apps.candidates.models import Candidate
 from apps.cycles.models import Cycle, CycleWeek
-from apps.ktbtracker.models import Requirements
-from apps.tracking.models import Tracking, TrackingStatistics
-from apps.ktbtracker.utils import debug
 from apps.journals.models import JournalPost
+from apps.ktbtracker.models import Requirements
+from apps.ktbtracker.utils import debug
+from apps.tracking.forms import TrackingForm
+from apps.tracking.models import Tracking, TrackingStatistics
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +63,7 @@ def calculate_full_statistics(candidate: Candidate):
             candidate.cycle.cycle_end + timedelta(days=1),
         ),
     ).values_list()
-    for name in Requirements.TRACKING_NAMES().keys():
+    for name in Requirements.TRACKING_NAMES():
         full_statistics[name] = [t.get(name, 0) for t in full_tracking]
 
 
@@ -351,23 +351,20 @@ class TrackingListView(ListView):
             self.template_name += "#tracking-list"
 
     @debug
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
-
-    @debug
     def get_queryset(self) -> QuerySet:
+        """
+        Returns a queryset of tracking records for the current candidate and tracking week.
+        """
         if not self.candidate or self.candidate.cycle.id != self.cycle.id:
             return self.model.objects.none()
 
-        return (
-            self.model.objects.select_related("candidate")
-            .filter(
-                candidate__id=self.candidate.id,
-                tracking_date__range=(self.tracking_week.start, self.tracking_week.end),
-            )
-            .order_by("tracking_date")
-            .all()
-        )
+        queryset = super().get_queryset()
+        queryset = queryset.filter(
+            candidate__id=self.candidate.id,
+            tracking_date__range=(self.tracking_week.start, self.tracking_week.end))
+        queryset = queryset.order_by("tracking_date")
+        queryset = queryset.select_related("candidate").all()
+        return queryset
 
     @debug
     def get_context_data(self, **kwargs):
@@ -383,53 +380,47 @@ class TrackingListView(ListView):
         )
 
         # Transpose rows and columns...
+        # [{"a":"x"}, {"a":"y"}, {"a":"z"}] -> {"a":["x", "y", "z"]}
         for tracking in self.object_list.values(
-            "tracking_date",
-            *[
-                k
-                for k, v in Requirements.TRACKING_NAMES().items()
-                if getattr(self.cycle, k, None)
-            ],
-        ):
+            "tracking_date", *[k for k in Requirements.TRACKING_NAMES() if getattr(self.cycle, k, None)]):
             for k, v in tracking.items():
                 tracking_data[k].append(v)
 
-        logger.info(f"journal_entries: {self.candidate.user_id=}, {self.tracking_week.start=}, {self.tracking_week.end=}")
-        journal_entries = (
-            JournalPost.objects
-            .filter(
-                created_by=self.candidate.user_id,
-                created__date__range=(self.tracking_week.start, self.tracking_week.end)
+        if self.candidate:
+            journals_list = (
+                JournalPost.objects
+                .filter(
+                    created_by=self.candidate.user_id,
+                    created__date__range=(self.tracking_week.start, self.tracking_week.end)
+                )
+                .annotate(
+                    tracking_date=TruncDate("created"),
+                    entries=Count("*")
+                )
+                .values_list("tracking_date", "entries")
+                .order_by("tracking_date")
+                .all()
             )
-            .annotate(
-                tracking_date=TruncDate("created"),
-                entries=Count("*")
-            )
-            .values("tracking_date", "entries")
-            .order_by("tracking_date")
-        )
-        logger.info(f"journal_entries: {journal_entries}")
+        else:
+            journals_list = JournalPost.objects.none()
 
-        # Fill-in any missing tracking records for the week with 0s...
-        for tdate_idx, tdate in [
-            (idx, t)
-            for idx, t in enumerate(self.tracking_week.dates)
-            if t not in tracking_data.get("tracking_date", [])
-        ]:
-            logger.info(f"{tdate_idx} {tdate} not in data!")
-            for k in ["tracking_date"] + [
-                k
-                for k, v in Requirements.TRACKING_NAMES().items()
-                if getattr(self.cycle, k, None)
-            ]:
-                tracking_data[k].insert(tdate_idx, tdate if k == "tracking_date" else 0)
-
+        # Backfill any missing tracking records for the week with 0s...
+        for _date_idx, _date in enumerate(self.tracking_week.dates):
+            entries =  next((e[1] for e in journals_list if e[0] == _date), 0)
+            # If tracking record is missing, backfill with all zeroes...
+            if _date not in tracking_data.get("tracking_date", []):
+                tracking_data["tracking_date"].insert(_date_idx, _date)
+                for k in Requirements.TRACKING_NAMES():
+                    if getattr(self.cycle, k, None):
+                        tracking_data[k].insert(_date_idx, 0)
+            # Backfill journal entries for all records...
+            tracking_data["journals"][_date_idx] = entries
+        logger.debug("Backfilled: %s", tracking_data)
 
         context = super().get_context_data(**kwargs)
         context.update(
             TRACKING_NAMES={
-                k: v
-                for k, v in Requirements.TRACKING_NAMES().items()
+                k: v for k, v in Requirements.TRACKING_NAMES().items()
                 if getattr(self.cycle, k, None)
             },
             cycle=self.cycle,
@@ -440,7 +431,6 @@ class TrackingListView(ListView):
             tracking_totals=tracking_statistics.totals,
             cycle_stats=cycle_statistics.statistics,
             cycle_totals=cycle_statistics.totals,
-            cycle_candidates=cycle_candidates,
             cycle_start=self.cycle.cycle_pre_start or self.cycle.cycle_start,
             cycle_end=self.cycle.cycle_post_end or self.cycle.cycle_end,
             editable_start=today - timedelta(days=3),
