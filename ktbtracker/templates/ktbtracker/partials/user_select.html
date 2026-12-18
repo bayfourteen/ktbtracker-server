@@ -1,0 +1,25 @@
+{% load i18n l10n static ktbtracker_tags %}
+<div class="col-auto" hx-get="{% url 'ktbtracker:user-list' %}{% querystring widget='select' %}"
+     hx-target="this" hx-trigger="load" hx-swap="innerHTML focus-scroll:false">
+    {% partialdef user-widget inline %}
+        <div class="vstack gap-0">
+            <div>
+                <p class="text-muted text-start text-uppercase"><small>{% translate 'Select a user' %}</small></p>
+            </div>
+            <div>
+                <select id="userSelect" name="user" class="form-select" aria-label="{% translate 'Select a user' %}"
+                        onchange="this.form.submit()">
+                    <option{% if not selected_canid %} selected{% endif %} value="">{% translate 'Select a user' %}</option>
+                    {% for user in users %}
+                        <option{% if selected_user == user.id %} selected{% endif %}
+                                                                 value="{{ user.id|unlocalize }}">
+                            {{ user.first_name|capfirst }}{% if user.last_name %}
+                                {{ user.last_name|capfirst|slice:1 }}
+                                .{% endif %} ({{ user.username }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    {% endpartialdef user-widget %}
+</div>

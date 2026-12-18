@@ -1,0 +1,31 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+<form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input name="next" type="hidden" value="{{ redirect_to }}">
+    <div class="dropdown" data-bs-theme="dark">
+        <button
+                class="btn btn-dark dropdown-toggle d-flex align-items-center"
+                id="language"
+                type="button"
+                aria-expanded="false"
+                data-bs-toggle="dropdown"
+                aria-label="{% translate 'Select language' %}"
+        >
+            {{ LANGUAGE_CODE|upper }}
+        </button>
+        <ul
+                class="dropdown-menu dropdown-menu-end shadow"
+                aria-labelledby="bd-theme-text"
+        >
+            {% for lang_code, lang_name in LANGUAGES %}
+                <li>
+                    <button type="submit" name="language" value="{{ lang_code }}" class="dropdown-item">
+                        {{ lang_name }}
+                    </button>
+                </li>
+            {% endfor %}
+        </uL>
+    </div>
+</form>

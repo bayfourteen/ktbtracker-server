@@ -1,0 +1,3 @@
+SHORT_DATE_FORMAT = "y/m/d"
+LONG_DATE_FORMAT = "Y F d"
+FULL_DATE_FORMAT = "Y F d l"

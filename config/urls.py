@@ -15,24 +15,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.contrib.auth.views import LogoutView, LoginView
-from django.urls import path, include
-from django.views.generic import TemplateView
-
-from cycles import urls as cycles_urls
-from tracking.views import TrackingListView, TrackingEditView
-from users.views import AccountsLoginView
+from django.urls import include, path
+from django.conf.urls.i18n import i18n_patterns
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # - - - Accounts (Authentication) Endpoints - - -
-    path("accounts/", include("users.urls")),
-    path("journals/", include("journals.urls")),
-    path("candidates/", include("candidates.urls")),
-    path("cycles/", include("cycles.urls")),
-    # - - - Tracking Endpoints - - -
-    path("tracking/", TrackingListView.as_view(), name="tracking-list"),
-    path("tracking/<date:tracking_date>/editor", TrackingEditView.as_view(), name="tracking-edit"),
-    # - - - Home Page - - -
-    path("", TemplateView.as_view(template_name="index.html"), name="home"),
+    # - - - KTBTracker - - -
+    path("", include("ktbtracker.urls")),
+    path("18n/", include("django.conf.urls.i18n")),
 ]

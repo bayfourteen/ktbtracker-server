@@ -1,0 +1,73 @@
+{% load i18n ktbtracker_tags crispy_forms_tags %}
+<div id="editor-modal"
+     class="modal fade"
+     data-bs-backdrop="static"
+     data-bs-keyboard="false"
+     tabindex="-1"
+     aria-labelledby="editor-form-label"
+     aria-hidden="true">
+    <div id="tracking-form-dialog"
+         class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form id="editor-form" class="form-floating modal-content"
+              data-hx-post="
+                    {% if form.instance.id %}
+                        {% url 'ktbtracker:tracking-edit' form.instance.id %}{% querystring %}
+                    {% else %}
+                        {% url 'ktbtracker:tracking-add' %}{% querystring %}
+                    {% endif %}"
+              data-hx-headers='{"X-CSRFToken":"{{ csrf_token }}"}'
+              data-hx-target="#tracking-form-dialog"
+              data-hx-swap="innerHTML">
+            <div class="modal-header justify-content-start">
+                <div>
+                    {% if tracking_date < cycle_start or tracking_date > cycle_end %}
+                        <div>
+                            <small>
+                                <i class="bi bi-exclamation-triangle text-warning"
+                                   data-bs-toggle="tooltip"
+                                   data-bs-placement="right"
+                                   data-bs-title="{% translate 'This day is not part of a testing cycle and will not be counted.' %}">
+
+                                </i>
+                            </small>
+                        </div>
+                    {% endif %}
+                    <h3 class="h2 modal-title" style="font-variant: small-caps;">
+                        {{ cycle.title|upper }}
+                        &mdash;
+                        {% blocktranslate trimmed %}
+                            Day {{ tracking_day }}
+                        {% endblocktranslate %}
+                    </h3>
+                    <h4 class="d-block h3" style="font-variant: small-caps;">
+                        {% if candidate %}
+                            {{ candidate.user.first_name }} {{ candidate.user.last_name }}
+                        {% else %}
+                            {% translate 'No Candidate' %}
+                        {% endif %}
+                    </h4>
+                    <h6 class="d-block h5">{{ tracking_date|date:'FULL_DATE_FORMAT' }}</h6>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="{% translate 'Close' %}"></button>
+            </div>
+            <div id="tracking-form-body" class="modal-body">
+                {% crispy form %}
+            </div>
+            <div class="modal-footer">
+                {% if candidate %}
+                    <button type="button" class="btn btn-primary"
+                            data-bs-dismiss="modal">{% translate 'Close' %}</button>
+                {% else %}
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">{% translate 'Cancel' %}</button>
+                    <button type="submit" class="btn btn-primary">{% translate 'Save' %}</button>
+                {% endif %}
+            </div>
+        </form>
+        <script type="module">
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+        </script>
+    </div>
+</div>

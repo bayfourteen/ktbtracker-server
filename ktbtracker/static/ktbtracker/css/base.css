@@ -1,0 +1,40 @@
+:root,
+[data-bs-theme=light] {
+    --bs-primary: #ff411f;
+    --bs-primary-rgb: 255, 65, 31;
+    --bs-secondary: #242eee;
+    --bs-secondary-rgb: 36, 46, 238;
+}
+
+@keyframes spin {
+    to { transform: rotate(.5turn); }
+}
+
+@keyframes bg {
+    50% { background: #655; }
+}
+
+body {
+  margin: 0;             /* Removes default browser margins */
+  min-height: 100dvh;    /* Ensures body is at least the full height of the viewport */
+  display: flex;         /* Optional: Helps position children inside the body */
+  flex-direction: column;
+}
+
+svg.ProgressCircle {
+    width: 100px; height: 100px;
+    transform: rotate(-90deg);
+    background: #aaa;
+    border-radius: 50%;
+}
+
+circle.ProgressCircle {
+    fill: #aaa;
+    stroke: #aaa;
+    stroke-width: 32;
+    animation: fillup 5s linear ease-in-out;
+}
+
+.text-small-caps {
+    font-variant: all-small-caps;
+}

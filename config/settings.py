@@ -17,7 +17,7 @@ from pathlib import Path
 import environ
 from django.urls import register_converter
 
-from apps.ktbtracker import converters as ktbtracker_converters
+from ktbtracker import converters
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -57,17 +57,13 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # -- Third-party apps --
     'django_extensions',
+    'django_bootstrap5',
     'django_htmx',
     'crispy_forms',
     'crispy_bootstrap5',
     'oauth2_provider',
     # -- Client Applications --
-    'apps.ktbtracker',
-    'apps.candidates',
-    'apps.cycles',
-    'apps.journals',
-    'apps.tracking',
-    'apps.users',
+    'ktbtracker',
 ]
 
 MIDDLEWARE = [
@@ -115,12 +111,13 @@ DATABASES = {
         "PASSWORD": env("DATABASE_PASSWORD"),
         "OPTIONS": {
             "charset": "utf8mb4",
+            "collation": "utf8mb4_unicode_ci",
             "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
         },
     }
 }
 
-AUTH_USER_MODEL = 'users.User'
+AUTH_USER_MODEL = 'ktbtracker.User'
 
 
 # Password validation
@@ -166,10 +163,16 @@ USE_I18N = True
 
 USE_TZ = True
 
+LANGUAGES = [
+    ('en', 'English'),
+    ('es', 'Spanish'),
+    ('ko', 'Korean'),
+]
+
 USE_THOUSAND_SEPARATOR = True
 
 FORMAT_MODULE_PATH = [
-    'apps.ktbtracker.formats'
+    'ktbtracker.formats'
 ]
 
 
@@ -184,6 +187,12 @@ STATICFILES_DIRS = [
 
 # This is the location of the static files in production (python manage.py collectstatic)
 STATIC_ROOT = BASE_DIR / '..' /'staticfiles'
+
+
+LOGIN_REDIRECT_URL = '/' # Redirect to home page after login
+LOGIN_URL = '/accounts/login'
+LOGOUT_REDIRECT_URL = '/accounts/login'
+LOGOUT_URL = '/accounts/logout'
 
 
 # Email
@@ -210,6 +219,24 @@ CSRF_COOKIE_SECURE = True
 
 # Trust X-Forwarded-Proto header if behind a reverse proxy (Nginx/Heroku/AWS Cloudfront)
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+
+#
+# Django Bootstrap5
+#
+BOOTSTRAP5 = {
+    "css_url": {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css",
+        "integrity": "sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX",
+        "crossorigin": "anonymous",
+    },
+    "javascript_url": {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js",
+        "integrity": "sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu",
+        "crossorigin": "anonymous",
+    }
+}
+
 
 #
 # Django OAuth Toolkit (DOT)
@@ -240,7 +267,7 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 
 # Register the custom converter with a name (e.g., 'date')
-register_converter(ktbtracker_converters.DateConverter, 'date')
+register_converter(converters.DateConverter, 'date')
 
 
 LOGGING = {
