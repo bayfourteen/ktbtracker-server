@@ -3,8 +3,9 @@ from datetime import date, timedelta
 
 from django.db import models
 from django.forms.models import ModelChoiceField
-from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
+
+from ktbtracker.models.requirementsets import RequirementSet
 
 
 @dataclass
@@ -26,6 +27,10 @@ class CycleWeek:
 
 
 class Cycle(models.Model):
+    class Meta:
+        verbose_name = _("Cycle")
+        verbose_name_plural = _("Cycles")
+
     title = models.CharField(max_length=255)
     alias = models.CharField(unique=True, max_length=255)
     cycle_end = models.DateField()
@@ -34,6 +39,7 @@ class Cycle(models.Model):
     cycle_start = models.DateField()
     cycle_week_start = models.IntegerField()
     # -- Requirements --
+    burpees = models.IntegerField(default=0, blank=True, verbose_name=_("burpees"))
     class_dream_team = models.IntegerField(default=0, blank=True, verbose_name=_("class_dream_team"))
     class_hyper_pro = models.IntegerField(default=0, blank=True, verbose_name=_("class_hyper_pro"))
     class_master_q = models.IntegerField(default=0, blank=True, verbose_name=_("class_master_q"))
@@ -60,10 +66,12 @@ class Cycle(models.Model):
     sit_ups = models.IntegerField(default=0, blank=True, verbose_name=_("sit_ups"))
     sparring = models.FloatField(default=0, blank=True, verbose_name=_("sparring"))
     # -- Metadata --
-    created = models.DateTimeField(blank=True, null=True)
+    created = models.DateTimeField(auto_now_add=True)
     created_by = models.IntegerField(default=0)
-    modified = models.DateTimeField(blank=True, null=True)
-    modified_by = models.IntegerField(null=True)
+    modified = models.DateTimeField(auto_now=True)
+    modified_by = models.IntegerField(default=0)
+    # -- ORM Relationships --
+    requirements = models.ForeignKey(RequirementSet, models.DO_NOTHING, related_name="cycles")
 
     @property
     def cycle_days(self) -> int:
@@ -96,9 +104,9 @@ class Cycle(models.Model):
         return self.cycle_week(((cycle_date or date.today()) - self.cycle_start).days // 7)
 
     def __str__(self):
-        return self.title
+        return self.cycle_title
 
 
 class CycleChoiceField(ModelChoiceField):
-    def label_from_instance(self, obj):
+    def label_from_instance(self, obj: Cycle):
         return f"{obj.title}"

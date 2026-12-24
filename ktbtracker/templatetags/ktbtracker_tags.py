@@ -15,7 +15,7 @@ register = library.Library()
 
 
 @register.filter
-def pct_color(value: str | int | float, alpha: float = 1.0, basis: float = 0) -> str:
+def pct_color(value: str | float, alpha: float = 1.0, basis: float = 0) -> str:
     pct = normalize(float(value or 0) + basis)
     r = 1 - (2 * (pct - 0.50)) if pct > 0.5  else 1.0
     g = 1.0 if pct > 0.5 else (2 * pct)
@@ -26,19 +26,19 @@ def pct_color(value: str | int | float, alpha: float = 1.0, basis: float = 0) ->
 
 
 @register.filter
-def byte_value(value: str | int | float) -> int | float:
+def byte_value(value: str | float) -> int | float:
     return round(normalize(float(value or 0)) * 255)
 
 
 @register.filter
-def normalize(value: str | int | float) -> float:
+def normalize(value: str | float) -> float:
     try:
         return min(max(float(value or 0), 0.0), 1.0)
     except (ValueError, TypeError):
         return 0.0
 
 @register.filter
-def pct(value: str | int | float) -> float:
+def pct(value: str | float) -> float:
     try:
         return normalize(float(value or 0)) * 100.0
     except (ValueError, TypeError):
@@ -46,7 +46,7 @@ def pct(value: str | int | float) -> float:
 
 
 @register.filter
-def percent(value: str | int | float) -> float:
+def percent(value: str | float) -> float:
     try:
         return float(value or 0) * 100.0
     except (ValueError, TypeError):
@@ -54,12 +54,12 @@ def percent(value: str | int | float) -> float:
 
 
 @register.filter
-def fractional(value: int | float) -> bool:
+def fractional(value: float) -> bool:
     return type(value) == float
 
 
 @register.filter
-def format_number(value: int | float) -> str:
+def format_number(value: float) -> str:
     return str(value)
 
 

@@ -7,7 +7,7 @@ from crispy_forms.layout import Fieldset, Hidden, Layout
 from django import forms
 from django.forms import fields
 
-from ktbtracker.models import Requirements, Tracking
+from ktbtracker.models import Cycle, Requirements, Tracking
 
 #TRACKING_NAMES = OrderedDict({e.key: e.title for e in Requirements})
 
@@ -65,7 +65,7 @@ class TrackingForm(forms.ModelForm):
                     attrs=dict(
                         **self.fields[e.key].widget.attrs
                     ),
-                    check_test=lambda value: value > 0),
+                    check_test=lambda value: value and value > 0),
                 
                 disabled=(
                         (self.tracking_date.weekday() > 5) or
@@ -76,7 +76,8 @@ class TrackingForm(forms.ModelForm):
 
         # Remove any invalid fields
         if self.candidate:
-            for name in [e.key for e in Requirements if getattr(self.candidate.cycle, e.key, 0) == 0]:
+            for name in [e.key for e in Requirements
+                         if getattr(self.candidate.cycle.requirements, e.key, 0) == 0]:
                 del self.fields[name]
 
         # --- Crispy Forms ---
@@ -88,16 +89,17 @@ class TrackingForm(forms.ModelForm):
             Hidden("candidate", self.instance.candidate_id),
             Fieldset(
                 "Physical Requirements",
-                *[e.key for e in Requirements.PHYSICAL() if getattr(self.candidate.cycle, e.key, 0) > 0],
+                *[e.key for e in Requirements.PHYSICAL()
+                  if getattr(self.candidate.cycle.requirements, e.key, 0) > 0],
             ),
             Fieldset(
                 "Class Requirements",
                 *[Switch(e.key, wrapper_class="form-check-reverse") for e in Requirements.CLASS()
-                  if getattr(self.candidate.cycle, e.key, 0) > 0],
+                  if getattr(self.candidate.cycle.requirements, e.key, 0) > 0],
             ),
             Fieldset(
                 "Other Requirements",
                 *[Switch(e.key, wrapper_class="form-check-reverse") for e in Requirements.OTHER()
-                  if getattr(self.candidate.cycle, e.key, 0) > 0]
+                  if getattr(self.candidate.cycle.requirements, e.key, 0) > 0]
             )
         )

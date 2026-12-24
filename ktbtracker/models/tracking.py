@@ -4,23 +4,27 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from django.db import models
-from django.db.models import Count
 from django.db.models.functions import TruncDate
 from django.utils.translation import gettext_lazy as _
 
 from ..utils import debug
 from .candidates import Candidate
-from .core import Requirements
 from .cycles import CycleWeek
 from .journals import JournalPost
+from .requirementsets import Requirements
 
 TRACKING_NAMES = OrderedDict({e.key: e.title for e in Requirements})
 
 
 class Tracking(models.Model):
+    class Meta:
+        verbose_name = _("Tracking")
+        verbose_name_plural = _("Tracking")
+        unique_together = (('tracking_date', 'candidate'),)
+
     tracking_date = models.DateField()
-    burpees = models.IntegerField(default=0)
     # -- Requirements --
+    burpees = models.IntegerField(default=0)
     class_dream_team = models.IntegerField(default=0, blank=True, verbose_name=_("class_dream_team"))
     class_hyper_pro = models.IntegerField(default=0, blank=True, verbose_name=_("class_hyper_pro"))
     class_master_q = models.IntegerField(default=0, blank=True, verbose_name=_("class_master_q"))
@@ -47,10 +51,10 @@ class Tracking(models.Model):
     sit_ups = models.IntegerField(default=0, blank=True, verbose_name=_("sit_ups"))
     sparring = models.FloatField(default=0, blank=True, verbose_name=_("sparring"))
     # -- Metadata --
-    created = models.DateTimeField(blank=True, null=True)
+    created = models.DateTimeField(auto_now_add=True)
     created_by = models.IntegerField(default=0)
-    modified = models.DateTimeField(blank=True, null=True)
-    modified_by = models.IntegerField(null=True)
+    modified = models.DateTimeField(auto_now=True)
+    modified_by = models.IntegerField(default=0)
     # -- ORM Relationships --
     candidate = models.ForeignKey(Candidate, models.DO_NOTHING, related_name="tracking")
 
@@ -101,8 +105,8 @@ class TrackingStatistics:
     def calculate(self):
         if not self.candidate:
             return
-
-        eligible_names = [e for e in TRACKING_NAMES if getattr(self.candidate.cycle, e, 0) > 0]
+  # noqa: F821
+        eligible_names = [e for e in TRACKING_NAMES if getattr(self.candidate.cycle.requirements, e, 0) > 0]
         start_date = self.cycle_week.start if self.cycle_week else self.candidate.cycle.cycle_start
         end_date = self.cycle_week.end if self.cycle_week else self.candidate.cycle.cycle_end
         candidate_tracking = (
@@ -129,7 +133,7 @@ class TrackingStatistics:
         for name in eligible_names:
             setattr(self.totals, name, sum([getattr(t, name, 0) for t in list(candidate_tracking)]))
             if factor > 0.0:
-                setattr(self.statistics, name, getattr(self.totals, name, 0) / (getattr(self.candidate.cycle, name) * factor))
+                setattr(self.statistics, name, getattr(self.totals, name, 0) / (getattr(self.candidate.cycle.requirements, name) * factor))
             else:
                 setattr(self.statistics, name, 0)
 

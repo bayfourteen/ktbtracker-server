@@ -72,7 +72,6 @@ def calculate_full_statistics(candidate: Candidate):
 
 
 class TrackingBaseView(LoginRequiredMixin, View):
-
     @cached_property
     def candidate(self) -> Candidate | None:
         # Cache (or clear) the selected candidate in the session for use in other views
@@ -208,7 +207,8 @@ class TrackingListView(TrackingBaseView, ListView):
         queryset = super().get_queryset()
         queryset = queryset.filter(
             candidate__id=self.candidate.id,
-            tracking_date__range=(self.tracking_week.start, self.tracking_week.end))
+            tracking_date__range=(self.tracking_week.start, self.tracking_week.end),
+        )
         queryset = queryset.order_by("tracking_date")
         queryset = queryset.select_related("candidate").all()
         return queryset
@@ -229,38 +229,45 @@ class TrackingListView(TrackingBaseView, ListView):
         # Transpose rows and columns...
         # [{"a":"x"}, {"a":"y"}, {"a":"z"}] -> {"a":["x", "y", "z"]}
         for tracking in self.object_list.values(
-            "id", "tracking_date", *[k for k in Requirements.TRACKING_NAMES() if getattr(self.cycle, k, None)]):
+            "id",
+            "tracking_date",
+            *[
+                k
+                for k in Requirements.TRACKING_NAMES()
+                if getattr(self.cycle.requirements, k, None)
+            ],
+        ):
             for k, v in tracking.items():
                 tracking_data[k].append(v)
 
         if self.candidate:
             journals_list = (
-                JournalPost.objects
-                .filter(
+                JournalPost.objects.filter(
                     created_by=self.candidate.user_id,
-                    created__date__range=(self.tracking_week.start, self.tracking_week.end)
+                    created__date__range=(
+                        self.tracking_week.start,
+                        self.tracking_week.end,
+                    ),
                 )
-                .annotate(
-                    tracking_date=TruncDate("created"),
-                    entries=Count("*")
-                )
-                .values_list("tracking_date", "entries")
+                .annotate(tracking_date=TruncDate("created"))
+                .values_list("tracking_date")
+                .annotate(entries=Count("id"))
                 .order_by("tracking_date")
                 .all()
             )
         else:
             journals_list = JournalPost.objects.none()
+        logger.debug(f"Journals {journals_list}")
 
         # Backfill any missing tracking records for the week with 0s...
-        tracking_data["journals"] = [0] * len(self.tracking_week.dates)
         for _date_idx, _date in enumerate(self.tracking_week.dates):
-            entries =  next((e[1] for e in journals_list if e[0] == _date), 0)
+            entries = next((e[1] for e in journals_list if e[0] == _date), 0)
             # If tracking record is missing, backfill with all zeroes...
             if _date not in tracking_data.get("tracking_date", []):
                 tracking_data["id"].insert(_date_idx, 0)
                 tracking_data["tracking_date"].insert(_date_idx, _date)
                 for k in Requirements.TRACKING_NAMES():
-                    if getattr(self.cycle, k, None):
+                    if getattr(self.cycle.requirements, k, None):
                         tracking_data[k].insert(_date_idx, 0)
             # Backfill journal entries for all records...
             tracking_data["journals"][_date_idx] = entries
@@ -269,8 +276,9 @@ class TrackingListView(TrackingBaseView, ListView):
         context = super().get_context_data(**kwargs)
         context.update(
             TRACKING_NAMES={
-                k: v for k, v in Requirements.TRACKING_NAMES().items()
-                if getattr(self.cycle, k, None)
+                k: v
+                for k, v in Requirements.TRACKING_NAMES().items()
+                if getattr(self.cycle.requirements, k, None)
             },
             cycle=self.cycle,
             candidate=self.candidate,
@@ -310,16 +318,25 @@ class TrackingAddView(TrackingBaseView, CreateView):
             {
                 "cycle": self.cycle,
                 "candidate": self.candidate,
-                "tracking_date": self.object.tracking_date if self.object else self.tracking_date or date.today(),
-            })
+                "tracking_date": self.object.tracking_date
+                if self.object
+                else self.tracking_date or date.today(),
+            }
+        )
         return kwargs
 
     def get_success_url(self):
-        return reverse_lazy("ktbtracker:journalpost-edit", kwargs={"pk": self.object.pk})
+        return reverse_lazy(
+            "ktbtracker:journalpost-edit", kwargs={"pk": self.object.pk}
+        )
 
     @debug
     def get_context_data(self, **kwargs):
-        tracking_date = self.object.tracking_date if self.object else self.tracking_date or date.today()
+        tracking_date = (
+            self.object.tracking_date
+            if self.object
+            else self.tracking_date or date.today()
+        )
         tracking_day = self.cycle.cycle_day(tracking_date)
 
         context = super().get_context_data(**kwargs)
@@ -340,8 +357,8 @@ class TrackingAddView(TrackingBaseView, CreateView):
     def form_valid(self, form: TrackingForm) -> HttpResponse:
         self.object = form.save(commit=False)
         return render(self.request, self.template_name, {"object": self.object})
-    
-    
+
+
 class TrackingEditView(TrackingBaseView, UpdateView):
     template_name = "ktbtracker/tracking_form.html"
     form_class = TrackingForm
@@ -366,8 +383,11 @@ class TrackingEditView(TrackingBaseView, UpdateView):
             {
                 "cycle": self.cycle,
                 "candidate": self.candidate,
-                "tracking_date": self.object.tracking_date if self.object else date.today(),
-            })
+                "tracking_date": self.object.tracking_date
+                if self.object
+                else date.today(),
+            }
+        )
 
         return kwargs
 

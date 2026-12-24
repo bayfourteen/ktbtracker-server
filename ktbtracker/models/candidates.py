@@ -1,21 +1,41 @@
 from django.db import models
-from django.db.models import Model
 from django.utils.translation import gettext_lazy as _
 
 from config import settings
 
-from .accounts import User
-from .core import BeltRank, Status
 from .cycles import Cycle
 from .journals import JournalPost
 
 
 class Candidate(models.Model):
+    class Meta:
+        verbose_name = _("Candidate")
+        verbose_name_plural = _("Candidates")
+        unique_together = (("user", "cycle"),)
+
+    class Status(models.IntegerChoices):
+        INACTIVE = 0, _("Inactive")
+        ACTIVE = 1, _("Active")
+        GRADUATE = 2, _("Graduate")
+        DNF = -2, _("Did Not Finish")
+
+    class BeltRank(models.IntegerChoices):
+        BOCHO_DAN = 0, _("Bocho Dan")
+        FIRST_DAN = 1, _("First Dan")
+        SECOND_DAN = 2, _("Second Dan")
+        THIRD_DAN = 3, _("Third Dan")
+        FOURTH_DAN = 4, _("Fourth Dan")
+        FIFTH_DAN = 5, _("Fifth Dan")
+        SIXTH_DAN = 6, _("Sixth Dan")
+        SEVENTH_DAN = 7, _("Seventh Dan")
+        EIGHTH_DAN = 8, _("Eighth Dan")
+        NINTH_DAN = 9, _("Ninth Dan")
+
     poom = models.BooleanField(default=False)  # This field type is a guess.
     audit = models.BooleanField(default=False)  # This field type is a guess.
     hidden = models.BooleanField(default=False)  # This field type is a guess.
-    status = models.IntegerField(default=0, choices=Status.choices)
-    belt_rank = models.IntegerField(default=0, choices=BeltRank.choices)
+    status = models.IntegerField(default=0, choices=Status)
+    belt_rank = models.IntegerField(default=0, choices=BeltRank)
     cycle_cont = models.IntegerField(default=0, blank=True)
     essays = models.IntegerField(default=0, blank=True)
     letters = models.IntegerField(default=0, blank=True)
@@ -36,10 +56,10 @@ class Candidate(models.Model):
     pre_exam_sit_ups = models.IntegerField(default=0, blank=True, verbose_name=_("sit_ups"))
     pre_exam_written = models.FloatField(default=0, blank=True, verbose_name=_("written"))
     # -- Metadata --
-    created = models.DateTimeField(blank=True, null=True)
+    created = models.DateTimeField(auto_now_add=True)
     created_by = models.IntegerField(default=0)
-    modified = models.DateTimeField(blank=True, null=True)
-    modified_by = models.IntegerField(null=True)
+    modified = models.DateTimeField(auto_now=True)
+    modified_by = models.IntegerField(default=0)
     # -- ORM Relationships --
     # tracking = models.ManyToManyField(Tracking, through="Tracking", related_name="candidates")
     cycle = models.ForeignKey(Cycle, models.DO_NOTHING, related_name="candidates", verbose_name=_("Cycle"))
@@ -78,5 +98,5 @@ class Candidate(models.Model):
     def get_poom_display(self) -> str:
         return '<i class="text-success bi bi-check-circle-fill"></i>' if self.poom else '-'
 
-    class Meta:
-        unique_together = (("user", "cycle"),)
+    def __str__(self):
+        return f"{self.user} ({self.id:,})"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 04:48+0000\n"
+"POT-Creation-Date: 2026-12-23 16:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,246 +31,494 @@ msgstr ""
 msgid "Log in now"
 msgstr ""
 
+#: ktbtracker/forms/candidates.py:15
+msgid "Under 13"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:16
+msgid ""
+"The candidate is a under the age of 13 and may be subject to different "
+"requirements and restrictions."
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:18
+msgid "Audit Cycle"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:19
+msgid ""
+"The candidate is auditing the cycle and will not be required to complete any "
+"requirements."
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:21
+msgid "Hide"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:22
+msgid ""
+"The candidate will not be displayed in the candidate list and will not be "
+"included in any reports."
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:24
+msgid "Split Cycle (From)"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:25
+msgid ""
+"A percentage of completed requirements will be carried over from the "
+"selected cycle."
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:27
+#: ktbtracker/templates/ktbtracker/candidate_list.html:28
+msgid "Status"
+msgstr ""
+
 #: ktbtracker/forms/candidates.py:28
+msgid "The status of the candidate."
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:30
+msgid "Belt Rank"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:31
+msgid "The belt rank of the candidate."
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:71
+msgid "Candidate Status"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:97
+msgid "Split Cycle"
+msgstr ""
+
+#: ktbtracker/forms/candidates.py:109
 msgid "Pre-Exam Results"
 msgstr ""
 
-#: ktbtracker/forms/candidates.py:41
+#: ktbtracker/forms/candidates.py:122
 msgid "Exam Results"
 msgstr ""
 
-#: ktbtracker/models/candidates.py:23 ktbtracker/models/candidates.py:31
-#: ktbtracker/models/core.py:31
+#: ktbtracker/models/candidates.py:12
+#: ktbtracker/templates/ktbtracker/candidate_list.html:26
+msgid "Candidate"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:13
+#: ktbtracker/templates/ktbtracker/candidate_list.html:7
+#: ktbtracker/templates/ktbtracker/cycle_list.html:28
+#: ktbtracker/templates/widgets/header.html:36
+#: ktbtracker/templates/widgets/header.html:63
+msgid "Candidates"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:17
+msgid "Inactive"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:18
+msgid "Active"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:19
+msgid "Graduate"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:20
+msgid "Did Not Finish"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:23
+msgid "Bocho Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:24
+msgid "First Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:25
+msgid "Second Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:26
+msgid "Third Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:27
+msgid "Fourth Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:28
+msgid "Fifth Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:29
+msgid "Sixth Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:30
+msgid "Seventh Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:31
+msgid "Eighth Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:32
+msgid "Ninth Dan"
+msgstr ""
+
+#: ktbtracker/models/candidates.py:43 ktbtracker/models/candidates.py:51
+#: ktbtracker/models/cycles.py:42 ktbtracker/models/requirementsets.py:22
+#: ktbtracker/models/requirementsets.py:222
 msgid "burpees"
 msgstr "Burpees"
 
-#: ktbtracker/models/candidates.py:24 ktbtracker/models/candidates.py:32
-#: ktbtracker/models/core.py:47 ktbtracker/models/cycles.py:53
-#: ktbtracker/models/tracking.py:40
+#: ktbtracker/models/candidates.py:44 ktbtracker/models/candidates.py:52
+#: ktbtracker/models/cycles.py:59 ktbtracker/models/requirementsets.py:38
+#: ktbtracker/models/requirementsets.py:239 ktbtracker/models/tracking.py:44
 msgid "planks"
 msgstr "Planks"
 
-#: ktbtracker/models/candidates.py:25 ktbtracker/models/candidates.py:33
-#: ktbtracker/models/core.py:55 ktbtracker/models/cycles.py:55
-#: ktbtracker/models/tracking.py:42
+#: ktbtracker/models/candidates.py:45 ktbtracker/models/candidates.py:53
+#: ktbtracker/models/cycles.py:61 ktbtracker/models/requirementsets.py:46
+#: ktbtracker/models/requirementsets.py:241 ktbtracker/models/tracking.py:46
 msgid "pull_ups"
 msgstr "Pull-Ups"
 
-#: ktbtracker/models/candidates.py:26 ktbtracker/models/candidates.py:34
-#: ktbtracker/models/core.py:59 ktbtracker/models/cycles.py:56
-#: ktbtracker/models/tracking.py:43
+#: ktbtracker/models/candidates.py:46 ktbtracker/models/candidates.py:54
+#: ktbtracker/models/cycles.py:62 ktbtracker/models/requirementsets.py:50
+#: ktbtracker/models/requirementsets.py:242 ktbtracker/models/tracking.py:47
 msgid "push_ups"
 msgstr "Push-Ups"
 
-#: ktbtracker/models/candidates.py:27 ktbtracker/models/candidates.py:35
-#: ktbtracker/models/core.py:43 ktbtracker/models/cycles.py:52
-#: ktbtracker/models/tracking.py:39
+#: ktbtracker/models/candidates.py:47 ktbtracker/models/candidates.py:55
+#: ktbtracker/models/cycles.py:58 ktbtracker/models/requirementsets.py:34
+#: ktbtracker/models/requirementsets.py:238 ktbtracker/models/tracking.py:43
 msgid "miles"
 msgstr "Miles"
 
-#: ktbtracker/models/candidates.py:28 ktbtracker/models/candidates.py:36
-#: ktbtracker/models/core.py:71 ktbtracker/models/cycles.py:60
-#: ktbtracker/models/tracking.py:47
+#: ktbtracker/models/candidates.py:48 ktbtracker/models/candidates.py:56
+#: ktbtracker/models/cycles.py:66 ktbtracker/models/requirementsets.py:62
+#: ktbtracker/models/requirementsets.py:246 ktbtracker/models/tracking.py:51
 msgid "sit_ups"
 msgstr "Sit-Ups"
 
-#: ktbtracker/models/candidates.py:29 ktbtracker/models/candidates.py:37
+#: ktbtracker/models/candidates.py:49 ktbtracker/models/candidates.py:57
 msgid "written"
 msgstr "Written"
 
-#: ktbtracker/models/candidates.py:45
+#: ktbtracker/models/candidates.py:65 ktbtracker/models/cycles.py:31
 #: ktbtracker/templates/ktbtracker/candidate_list.html:27
 #: ktbtracker/templates/ktbtracker/cycle_list.html:23
 msgid "Cycle"
 msgstr ""
 
-#: ktbtracker/models/candidates.py:46
+#: ktbtracker/models/candidates.py:66
 msgid "User"
 msgstr ""
 
-#: ktbtracker/models/core.py:26 ktbtracker/models/cycles.py:44
-#: ktbtracker/models/tracking.py:31
-msgid "journals"
-msgstr "Journals"
-
-#: ktbtracker/models/core.py:27 ktbtracker/models/core.py:32
-#: ktbtracker/models/core.py:36 ktbtracker/models/core.py:40
-#: ktbtracker/models/core.py:44 ktbtracker/models/core.py:48
-#: ktbtracker/models/core.py:52 ktbtracker/models/core.py:56
-#: ktbtracker/models/core.py:60 ktbtracker/models/core.py:64
-#: ktbtracker/models/core.py:68 ktbtracker/models/core.py:72
-#: ktbtracker/models/core.py:76 ktbtracker/models/core.py:81
-#: ktbtracker/models/core.py:85 ktbtracker/models/core.py:89
-#: ktbtracker/models/core.py:93 ktbtracker/models/core.py:97
-#: ktbtracker/models/core.py:101 ktbtracker/models/core.py:105
-#: ktbtracker/models/core.py:110 ktbtracker/models/core.py:114
-#: ktbtracker/models/core.py:118 ktbtracker/models/core.py:122
-#: ktbtracker/models/core.py:126 ktbtracker/models/core.py:130
-msgid "dream_team"
+#: ktbtracker/models/cycles.py:32
+#: ktbtracker/templates/ktbtracker/cycle_list.html:7
+#: ktbtracker/templates/widgets/header.html:41
+#: ktbtracker/templates/widgets/header.html:60
+msgid "Cycles"
 msgstr ""
 
-#: ktbtracker/models/core.py:35 ktbtracker/models/cycles.py:45
-#: ktbtracker/models/tracking.py:32
-msgid "jumps"
-msgstr "Jumps"
-
-#: ktbtracker/models/core.py:39 ktbtracker/models/cycles.py:46
-#: ktbtracker/models/tracking.py:33
-msgid "kicks"
-msgstr "Kicks"
-
-#: ktbtracker/models/core.py:51 ktbtracker/models/cycles.py:54
-#: ktbtracker/models/tracking.py:41
-msgid "poomsae"
-msgstr "Poomsae"
-
-#: ktbtracker/models/core.py:63 ktbtracker/models/cycles.py:58
-#: ktbtracker/models/tracking.py:45
-msgid "rolls_falls"
-msgstr "Rolls & Falls"
-
-#: ktbtracker/models/core.py:67 ktbtracker/models/cycles.py:59
-#: ktbtracker/models/tracking.py:46
-msgid "self_defense"
-msgstr "Self-Defense"
-
-#: ktbtracker/models/core.py:75 ktbtracker/models/cycles.py:61
-#: ktbtracker/models/tracking.py:48
-msgid "sparring"
-msgstr "Sparring"
-
-#: ktbtracker/models/core.py:80 ktbtracker/models/cycles.py:37
-#: ktbtracker/models/tracking.py:24
+#: ktbtracker/models/cycles.py:43 ktbtracker/models/requirementsets.py:71
+#: ktbtracker/models/requirementsets.py:223 ktbtracker/models/tracking.py:28
 msgid "class_dream_team"
 msgstr "Dream Team Class"
 
-#: ktbtracker/models/core.py:84 ktbtracker/models/cycles.py:38
-#: ktbtracker/models/tracking.py:25
+#: ktbtracker/models/cycles.py:44 ktbtracker/models/requirementsets.py:75
+#: ktbtracker/models/requirementsets.py:224 ktbtracker/models/tracking.py:29
 msgid "class_hyper_pro"
 msgstr "HyperPro Class"
 
-#: ktbtracker/models/core.py:88 ktbtracker/models/cycles.py:39
-#: ktbtracker/models/tracking.py:26
+#: ktbtracker/models/cycles.py:45 ktbtracker/models/requirementsets.py:79
+#: ktbtracker/models/requirementsets.py:225 ktbtracker/models/tracking.py:30
 msgid "class_master_q"
 msgstr "MasterQuest Class"
 
-#: ktbtracker/models/core.py:92 ktbtracker/models/cycles.py:40
-#: ktbtracker/models/tracking.py:27
+#: ktbtracker/models/cycles.py:46 ktbtracker/models/requirementsets.py:83
+#: ktbtracker/models/requirementsets.py:226 ktbtracker/models/tracking.py:31
 msgid "class_pmaa"
 msgstr "PMAA Class"
 
-#: ktbtracker/models/core.py:96 ktbtracker/models/cycles.py:41
-#: ktbtracker/models/tracking.py:28
+#: ktbtracker/models/cycles.py:47 ktbtracker/models/requirementsets.py:87
+#: ktbtracker/models/requirementsets.py:227 ktbtracker/models/tracking.py:32
 msgid "class_saturday"
 msgstr "Saturday Class (Black Belt)"
 
-#: ktbtracker/models/core.py:100 ktbtracker/models/cycles.py:42
-#: ktbtracker/models/tracking.py:29
+#: ktbtracker/models/cycles.py:48 ktbtracker/models/requirementsets.py:91
+#: ktbtracker/models/requirementsets.py:228 ktbtracker/models/tracking.py:33
 msgid "class_sparring"
 msgstr "Sparring Class"
 
-#: ktbtracker/models/core.py:104 ktbtracker/models/cycles.py:43
-#: ktbtracker/models/tracking.py:30
+#: ktbtracker/models/cycles.py:49 ktbtracker/models/requirementsets.py:95
+#: ktbtracker/models/requirementsets.py:229 ktbtracker/models/tracking.py:34
 msgid "class_weekday"
 msgstr "Weekday Class"
 
-#: ktbtracker/models/core.py:109
-msgid "Leadership"
-msgstr ""
+#: ktbtracker/models/cycles.py:50 ktbtracker/models/requirementsets.py:17
+#: ktbtracker/models/requirementsets.py:230 ktbtracker/models/tracking.py:35
+msgid "journals"
+msgstr "Journals"
 
-#: ktbtracker/models/core.py:113 ktbtracker/models/cycles.py:48
-#: ktbtracker/models/tracking.py:35
-msgid "leadership2"
-msgstr ""
+#: ktbtracker/models/cycles.py:51 ktbtracker/models/requirementsets.py:26
+#: ktbtracker/models/requirementsets.py:231 ktbtracker/models/tracking.py:36
+msgid "jumps"
+msgstr "Jumps"
 
-#: ktbtracker/models/core.py:117 ktbtracker/models/cycles.py:49
-#: ktbtracker/models/tracking.py:36
-msgid "meditation"
-msgstr "Meditation"
+#: ktbtracker/models/cycles.py:52 ktbtracker/models/requirementsets.py:30
+#: ktbtracker/models/requirementsets.py:232 ktbtracker/models/tracking.py:37
+msgid "kicks"
+msgstr "Kicks"
 
-#: ktbtracker/models/core.py:121 ktbtracker/models/cycles.py:50
-#: ktbtracker/models/tracking.py:37
-msgid "mentee"
-msgstr "Be Mentored"
-
-#: ktbtracker/models/core.py:125 ktbtracker/models/cycles.py:51
+#: ktbtracker/models/cycles.py:53 ktbtracker/models/requirementsets.py:233
 #: ktbtracker/models/tracking.py:38
-msgid "mentor"
-msgstr "Mentor Someone"
-
-#: ktbtracker/models/core.py:129 ktbtracker/models/cycles.py:57
-#: ktbtracker/models/tracking.py:44
-msgid "raok"
-msgstr "Random Acts of Kindness"
-
-#: ktbtracker/models/core.py:349
-msgid "Bocho Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:350
-msgid "First Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:351
-msgid "Second Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:352
-msgid "Third Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:353
-msgid "Fourth Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:354
-msgid "Fifth Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:355
-msgid "Sixth Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:356
-msgid "Seventh Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:357
-msgid "Eighth Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:358
-msgid "Ninth Dan"
-msgstr ""
-
-#: ktbtracker/models/core.py:362
-msgid "Inactive"
-msgstr ""
-
-#: ktbtracker/models/core.py:363
-msgid "Active"
-msgstr ""
-
-#: ktbtracker/models/core.py:364
-msgid "Graduate"
-msgstr ""
-
-#: ktbtracker/models/core.py:365
-msgid "Did Not Finish"
-msgstr ""
-
-#: ktbtracker/models/cycles.py:47 ktbtracker/models/tracking.py:34
 msgid "leadership"
 msgstr ""
 
-#: ktbtracker/models/cycles.py:78
+#: ktbtracker/models/cycles.py:54 ktbtracker/models/requirementsets.py:104
+#: ktbtracker/models/requirementsets.py:234 ktbtracker/models/tracking.py:39
+msgid "leadership2"
+msgstr ""
+
+#: ktbtracker/models/cycles.py:55 ktbtracker/models/requirementsets.py:108
+#: ktbtracker/models/requirementsets.py:235 ktbtracker/models/tracking.py:40
+msgid "meditation"
+msgstr "Meditation"
+
+#: ktbtracker/models/cycles.py:56 ktbtracker/models/requirementsets.py:112
+#: ktbtracker/models/requirementsets.py:236 ktbtracker/models/tracking.py:41
+msgid "mentee"
+msgstr "Be Mentored"
+
+#: ktbtracker/models/cycles.py:57 ktbtracker/models/requirementsets.py:116
+#: ktbtracker/models/requirementsets.py:237 ktbtracker/models/tracking.py:42
+msgid "mentor"
+msgstr "Mentor Someone"
+
+#: ktbtracker/models/cycles.py:60 ktbtracker/models/requirementsets.py:42
+#: ktbtracker/models/requirementsets.py:240 ktbtracker/models/tracking.py:45
+msgid "poomsae"
+msgstr "Poomsae"
+
+#: ktbtracker/models/cycles.py:63 ktbtracker/models/requirementsets.py:120
+#: ktbtracker/models/requirementsets.py:243 ktbtracker/models/tracking.py:48
+msgid "raok"
+msgstr "Random Acts of Kindness"
+
+#: ktbtracker/models/cycles.py:64 ktbtracker/models/requirementsets.py:54
+#: ktbtracker/models/requirementsets.py:244 ktbtracker/models/tracking.py:49
+msgid "rolls_falls"
+msgstr "Rolls & Falls"
+
+#: ktbtracker/models/cycles.py:65 ktbtracker/models/requirementsets.py:58
+#: ktbtracker/models/requirementsets.py:245 ktbtracker/models/tracking.py:50
+msgid "self_defense"
+msgstr "Self-Defense"
+
+#: ktbtracker/models/cycles.py:67 ktbtracker/models/requirementsets.py:66
+#: ktbtracker/models/requirementsets.py:247 ktbtracker/models/tracking.py:52
+msgid "sparring"
+msgstr "Sparring"
+
+#: ktbtracker/models/cycles.py:86
 #, python-format
 msgid "Fall %(year)s"
 msgstr ""
 
-#: ktbtracker/models/cycles.py:79
+#: ktbtracker/models/cycles.py:87
 #, python-format
 msgid "Spring %(year)s"
+msgstr ""
+
+#: ktbtracker/models/journals.py:10
+#, fuzzy
+#| msgid "journals"
+msgid "Journal Post"
+msgstr "Journals"
+
+#: ktbtracker/models/journals.py:11
+#, fuzzy
+#| msgid "journals"
+msgid "Journal Posts"
+msgstr "Journals"
+
+#: ktbtracker/models/requirementsets.py:18
+#, fuzzy
+#| msgid "journals"
+msgid "journsls_desc"
+msgstr "Journals"
+
+#: ktbtracker/models/requirementsets.py:23
+#, fuzzy
+#| msgid "burpees"
+msgid "burpees_desc"
+msgstr "Burpees"
+
+#: ktbtracker/models/requirementsets.py:27
+#, fuzzy
+#| msgid "jumps"
+msgid "jumps_desc"
+msgstr "Jumps"
+
+#: ktbtracker/models/requirementsets.py:31
+#, fuzzy
+#| msgid "kicks"
+msgid "kicks_desc"
+msgstr "Kicks"
+
+#: ktbtracker/models/requirementsets.py:35
+#, fuzzy
+#| msgid "miles"
+msgid "miles_desc"
+msgstr "Miles"
+
+#: ktbtracker/models/requirementsets.py:39
+#, fuzzy
+#| msgid "planks"
+msgid "planks_desc"
+msgstr "Planks"
+
+#: ktbtracker/models/requirementsets.py:43
+#, fuzzy
+#| msgid "poomsae"
+msgid "poomsae_desc"
+msgstr "Poomsae"
+
+#: ktbtracker/models/requirementsets.py:47
+#, fuzzy
+#| msgid "pull_ups"
+msgid "pull_ups_desc"
+msgstr "Pull-Ups"
+
+#: ktbtracker/models/requirementsets.py:51
+#, fuzzy
+#| msgid "push_ups"
+msgid "push_ups_desc"
+msgstr "Push-Ups"
+
+#: ktbtracker/models/requirementsets.py:55
+#, fuzzy
+#| msgid "rolls_falls"
+msgid "rolls_falls_desc"
+msgstr "Rolls & Falls"
+
+#: ktbtracker/models/requirementsets.py:59
+#, fuzzy
+#| msgid "self_defense"
+msgid "self_defense_desc"
+msgstr "Self-Defense"
+
+#: ktbtracker/models/requirementsets.py:63
+#, fuzzy
+#| msgid "sit_ups"
+msgid "sit_ups_desc"
+msgstr "Sit-Ups"
+
+#: ktbtracker/models/requirementsets.py:67
+#, fuzzy
+#| msgid "sparring"
+msgid "sparring_desc"
+msgstr "Sparring"
+
+#: ktbtracker/models/requirementsets.py:72
+#, fuzzy
+#| msgid "class_dream_team"
+msgid "class_dream_team_desc"
+msgstr "Dream Team Class"
+
+#: ktbtracker/models/requirementsets.py:76
+#, fuzzy
+#| msgid "class_hyper_pro"
+msgid "class_hyper_pro_desc"
+msgstr "HyperPro Class"
+
+#: ktbtracker/models/requirementsets.py:80
+#, fuzzy
+#| msgid "class_master_q"
+msgid "class_master_q_desc"
+msgstr "MasterQuest Class"
+
+#: ktbtracker/models/requirementsets.py:84
+#, fuzzy
+#| msgid "class_pmaa"
+msgid "class_pmaa_desc"
+msgstr "PMAA Class"
+
+#: ktbtracker/models/requirementsets.py:88
+#, fuzzy
+#| msgid "class_saturday"
+msgid "class_saturday_desc"
+msgstr "Saturday Class (Black Belt)"
+
+#: ktbtracker/models/requirementsets.py:92
+#, fuzzy
+#| msgid "class_sparring"
+msgid "class_sparring_desc"
+msgstr "Sparring Class"
+
+#: ktbtracker/models/requirementsets.py:96
+#, fuzzy
+#| msgid "class_weekday"
+msgid "class_weekday_desc"
+msgstr "Weekday Class"
+
+#: ktbtracker/models/requirementsets.py:100
+msgid "Leadership"
+msgstr ""
+
+#: ktbtracker/models/requirementsets.py:101
+msgid "leadership_desc"
+msgstr ""
+
+#: ktbtracker/models/requirementsets.py:105
+msgid "leadership2_desc"
+msgstr ""
+
+#: ktbtracker/models/requirementsets.py:109
+#, fuzzy
+#| msgid "meditation"
+msgid "meditation_desc"
+msgstr "Meditation"
+
+#: ktbtracker/models/requirementsets.py:113
+#, fuzzy
+#| msgid "mentee"
+msgid "mentee_desc"
+msgstr "Be Mentored"
+
+#: ktbtracker/models/requirementsets.py:117
+#, fuzzy
+#| msgid "mentor"
+msgid "mentor_desc"
+msgstr "Mentor Someone"
+
+#: ktbtracker/models/requirementsets.py:121
+#, fuzzy
+#| msgid "raok"
+msgid "raok_desc"
+msgstr "Random Acts of Kindness"
+
+#: ktbtracker/models/requirementsets.py:216
+msgid "Requirement Set"
+msgstr ""
+
+#: ktbtracker/models/requirementsets.py:217
+msgid "Requirement Sets"
+msgstr ""
+
+#: ktbtracker/models/tracking.py:21 ktbtracker/models/tracking.py:22
+#: ktbtracker/templates/widgets/header.html:26
+msgid "Tracking"
 msgstr ""
 
 #: ktbtracker/templates/index.html:6
@@ -339,21 +587,6 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: ktbtracker/templates/ktbtracker/candidate_list.html:7
-#: ktbtracker/templates/ktbtracker/cycle_list.html:28
-#: ktbtracker/templates/widgets/header.html:36
-#: ktbtracker/templates/widgets/header.html:63
-msgid "Candidates"
-msgstr ""
-
-#: ktbtracker/templates/ktbtracker/candidate_list.html:26
-msgid "Candidate"
-msgstr ""
-
-#: ktbtracker/templates/ktbtracker/candidate_list.html:28
-msgid "Status"
-msgstr ""
-
 #: ktbtracker/templates/ktbtracker/candidate_list.html:29
 msgid "Audit"
 msgstr ""
@@ -377,12 +610,6 @@ msgstr ""
 #: ktbtracker/templates/ktbtracker/candidate_list.html:35
 #: ktbtracker/templates/ktbtracker/cycle_list.html:29
 msgid "ID"
-msgstr ""
-
-#: ktbtracker/templates/ktbtracker/cycle_list.html:7
-#: ktbtracker/templates/widgets/header.html:41
-#: ktbtracker/templates/widgets/header.html:60
-msgid "Cycles"
 msgstr ""
 
 #: ktbtracker/templates/ktbtracker/cycle_list.html:24
@@ -471,7 +698,7 @@ msgid "Sign out"
 msgstr ""
 
 #: ktbtracker/templates/ktbtracker/tracking_form.html:29
-#: ktbtracker/templates/ktbtracker/tracking_list.html:88
+#: ktbtracker/templates/ktbtracker/tracking_list.html:87
 msgid "This day is not part of a testing cycle and will not be counted."
 msgstr ""
 
@@ -494,7 +721,7 @@ msgstr ""
 
 #: ktbtracker/templates/ktbtracker/tracking_list.html:17
 #: ktbtracker/templates/ktbtracker/tracking_list.html:60
-#: ktbtracker/templates/ktbtracker/tracking_list.html:122
+#: ktbtracker/templates/ktbtracker/tracking_list.html:121
 #, python-format
 msgid "Week %(week)s"
 msgstr ""
@@ -509,15 +736,15 @@ msgstr ""
 msgid "%(days)s Days"
 msgstr ""
 
-#: ktbtracker/templates/ktbtracker/tracking_list.html:73
+#: ktbtracker/templates/ktbtracker/tracking_list.html:72
 msgid "Activity"
 msgstr ""
 
-#: ktbtracker/templates/ktbtracker/tracking_list.html:73
+#: ktbtracker/templates/ktbtracker/tracking_list.html:72
 msgid "Weekly Progress"
 msgstr ""
 
-#: ktbtracker/templates/ktbtracker/tracking_list.html:96
+#: ktbtracker/templates/ktbtracker/tracking_list.html:95
 #, python-format
 msgid "DAY %(day)s"
 msgstr ""
@@ -531,7 +758,7 @@ msgstr ""
 msgid "Weekly %(progress)s%% (%(actual)s / %(goal)s)"
 msgstr ""
 
-#: ktbtracker/templates/ktbtracker/tracking_list.html:219
+#: ktbtracker/templates/ktbtracker/tracking_list.html:223
 #, python-format
 msgid "Overall %(progress)s%%"
 msgstr ""
@@ -542,10 +769,6 @@ msgstr ""
 
 #: ktbtracker/templates/widgets/header.html:21
 msgid "Home"
-msgstr ""
-
-#: ktbtracker/templates/widgets/header.html:26
-msgid "Tracking"
 msgstr ""
 
 #: ktbtracker/templates/widgets/header.html:47

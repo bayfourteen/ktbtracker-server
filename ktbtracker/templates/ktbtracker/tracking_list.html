@@ -59,7 +59,6 @@
                                             <a class="btn" role="button"
                                                title="{% blocktranslate trimmed with week=tracking_week.week|sub:1|cycle_week %}Week {{ week }}{% endblocktranslate %}"
                                                data-hx-get="
-
                                                        {% url 'ktbtracker:tracking-list' %}{% querystring week=tracking_week.week|sub:1|cycle_week|floatformat:0 %}"
                                                data-hx-target="#tracking-list-container"
                                                data-hx-swap="innerHTML focus-scroll:false">
@@ -123,6 +122,7 @@
                                                    Week {{ week }}
                                                {% endblocktranslate %}"
                                                data-hx-get="
+
                                                        {% url 'ktbtracker:tracking-list' %}{% querystring week=tracking_week.week|add:1|cycle_week|floatformat:0 %}"
                                                data-hx-target="#tracking-list-container"
                                                data-hx-swap="innerHTML focus-scroll:false">
@@ -162,7 +162,7 @@
                                                     </div>
                                                 </div>
                                                 <small class="m-0 text-muted" style="font-variant: all-small-caps;">
-                                                    {% blocktranslate trimmed with progress=tracking_stats|keyof:name|percent|floatformat:2 actual=tracking_totals|keyof:name|floatformat:-2 goal=cycle|keyof:name|div:cycle.cycle_weeks|floatformat:-2 %}
+                                                    {% blocktranslate trimmed with progress=tracking_stats|keyof:name|percent|floatformat:2 actual=tracking_totals|keyof:name|floatformat:-2 goal=cycle.requirements|keyof:name|div:cycle.cycle_weeks|floatformat:-2 %}
                                                         Weekly {{ progress }}% ({{ actual }} / {{ goal }})
                                                     {% endblocktranslate %}
                                                 </small>
@@ -175,9 +175,11 @@
                                         <td class="fw-{% if tracking_data.tracking_date|index:forloop.counter0 == today %}bold table-active{% else %}{{ bg_color }}{% endif %} text-end"
                                             data-hx-get="
                                                 {% if tracking_data.id|index:forloop.counter0 %}
-                                                    {% url 'ktbtracker:tracking-edit' tracking_data.id|index:forloop.counter0 %}{% querystring %}
+
+                                                {% url 'ktbtracker:tracking-edit' tracking_data.id|index:forloop.counter0 %}{% querystring %}
                                                 {% else %}
-                                                    {% url 'ktbtracker:tracking-add' %}{% querystring trackingDate=tracking_data.tracking_date|index:forloop.counter0 %}
+
+                                                {% url 'ktbtracker:tracking-add' %}{% querystring trackingDate=tracking_data.tracking_date|index:forloop.counter0 %}
                                                 {% endif %}"
                                             data-hx-target="#modal-container"
                                             data-hx-swap="innerHTML focus-scroll:false">
@@ -187,8 +189,10 @@
                                                 <i class="bi bi-{% if tracking > 0 %}check-lg{% else %}x-lg{% endif %}"></i>
                                             {% elif name == 'journals' %}
                                                 {% if tracking > 0 %}
-                                                    <i class="text-success bi bi-check-circle-fill"></i>{% endif %}
-                                                {% if tracking <= 0 %}<i class="text-muted bi bi-circle"></i>{% endif %}
+                                                    <i class="text-success bi bi-check-circle-fill"></i>
+                                                {% else %}
+                                                    <i class="text-muted bi bi-circle"></i>
+                                                {% endif %}
                                             {% else %}
                                                 {{ tracking|default:0 }}
                                             {% endif %}
@@ -202,7 +206,7 @@
                                                 <div>
                                                     <span>{{ cycle_totals|keyof:name }}</span>
                                                 </div>
-                                                <span class="d-block"><small>{{ cycle|keyof:name }}</small></span>
+                                                <span class="d-block"><small>{{ cycle.requirements|keyof:name }}</small></span>
                                             </div>
                                             <div data-bs-toggle="tooltip"
                                                  data-bs-title="{{ cycle_stats|keyof:name|percent|floatformat:2 }}%">
@@ -238,10 +242,6 @@
     <div id="modal-container"></div>
 {% endblock %}
 {% block extra_scripts %}
-    <script type="module">
-        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-    </script>
     <script>
         const modalContainer = document.getElementById('modal-container');
         let bootstrapModal;

@@ -5,7 +5,7 @@ from django.contrib.auth.models import AbstractUser
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
-from ..models import BeltRank, Candidate, Cycle, CycleChoiceField, User, UserChoiceField
+from ktbtracker.models import Candidate, Cycle, CycleChoiceField, User, UserChoiceField
 
 
 @admin.register(Cycle)

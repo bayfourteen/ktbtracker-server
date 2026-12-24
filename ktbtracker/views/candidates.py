@@ -1,15 +1,12 @@
 import json
 import logging
 from functools import cached_property
-from pprint import pprint
 
 from django.db.models import QuerySet
-from django.http import Http404
-from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView
+from django.views.generic import CreateView, ListView, UpdateView
 
-from forms.candidates import CandidateForm
+from ktbtracker.forms import CandidateForm
 from ktbtracker.models import Candidate, Cycle
 from ktbtracker.utils import debug
 

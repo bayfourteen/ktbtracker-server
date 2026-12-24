@@ -1,9 +1,11 @@
 from django.contrib import admin
 from django.contrib.auth.models import AbstractUser
 from django.utils.html import format_html
+from django.utils.safestring import SafeString
 from django.utils.translation import gettext as _
 
-from ..models import BeltRank, Candidate, Cycle, CycleChoiceField, User, UserChoiceField
+from ktbtracker.models import Candidate, Cycle, CycleChoiceField, User, UserChoiceField
+from ktbtracker.utils import true_false_display
 
 
 @admin.register(Candidate)
@@ -51,13 +53,11 @@ class CandidatesAdmin(admin.ModelAdmin):
 
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
-    @admin.display(description="Audit", boolean=False)
-    def audit_icon(self, obj) -> str:
+    @admin.display(description=_("Audit"), boolean=False)
+    def audit_icon(self, obj: Candidate) -> SafeString | str:
         if obj.audit:
-            return format_html(
-                '<i class="text-success fa-solid fa-circle-check"></i>', obj.audit
-            )
-        return ""
+            return format_html('<i class="text-success fa-solid fa-circle-check"></i>', obj.audit)
+        return "-"
 
     @admin.display(empty_value="N/A", description=_("Name"))
     def candidate_name(self, obj) -> str:
@@ -72,4 +72,4 @@ class CandidatesAdmin(admin.ModelAdmin):
 
     @admin.display(empty_value="N/A", description=_("Rank"))
     def rank(self, obj) -> str:
-        return BeltRank(obj.belt_rank).label
+        return Candidate.BeltRank(obj.belt_rank).label

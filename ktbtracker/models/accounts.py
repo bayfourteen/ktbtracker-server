@@ -6,7 +6,7 @@ from django.forms.models import ModelChoiceField
 class User(AbstractUser):
 
     def __str__(self):
-        return f"{self.last_name + ', ' if self.last_name else ''}{self.first_name} ({self.username})"
+        return f"{self.last_name + ', ' if self.last_name else ''}{self.first_name}"
 
 
 class UserProfile(models.Model):
@@ -33,4 +33,4 @@ class UserProfile(models.Model):
 
 class UserChoiceField(ModelChoiceField):
     def label_from_instance(self, obj: User):
-        return f"{obj.last_name + ', ' if obj.last_name else ''}{obj.first_name} ({obj.username})"
+        return f"{obj} ({obj.username})"

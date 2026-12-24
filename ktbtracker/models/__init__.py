@@ -1,7 +1,7 @@
 
-from .accounts import User, UserProfile, UserChoiceField
+from .accounts import User, UserChoiceField, UserProfile
 from .candidates import Candidate
-from .core import BeltRank, Requirements, PersonNameComponents, RequirementsConfig, Status
 from .cycles import Cycle, CycleChoiceField, CycleWeek
 from .journals import JournalPost
-from .tracking import Tracking, TrackingStatistics, TrackingFullStatistics
+from .requirementsets import Requirements, RequirementsConfig, RequirementSet
+from .tracking import Tracking, TrackingFullStatistics, TrackingStatistics
