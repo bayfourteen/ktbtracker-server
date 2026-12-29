@@ -23,4 +23,5 @@ urlpatterns = [
     # - - - KTBTracker - - -
     path("", include("ktbtracker.urls")),
     path("18n/", include("django.conf.urls.i18n")),
+    path("api/", include("ktbtracker.api.urls")),
 ]
