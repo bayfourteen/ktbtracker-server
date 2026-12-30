@@ -56,13 +56,14 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # -- Third-party apps --
+    'rest_framework',
+    'drf_spectacular',
     'django_extensions',
     'django_bootstrap5',
     'django_htmx',
     'crispy_forms',
     'crispy_bootstrap5',
     'oauth2_provider',
-    'rest_framework',
     # -- Client Applications --
     'ktbtracker',
 ]
@@ -269,6 +270,18 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "KTBTracker API",
+    "DESCRIPTION": "KTBTracker API Documentation",
+    "OAS_VERSION": "3.0.3",
+    "SWAGGER_UI_SETTINGS": {
+        "deepLinking": True,
+        "persistAuthorization": True,
+        "displayOperationId": True,
+    },
 }
 
 # Register the custom converter with a name (e.g., 'date')

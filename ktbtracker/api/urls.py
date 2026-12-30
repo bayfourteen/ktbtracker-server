@@ -1,12 +1,41 @@
 from django.urls import include, path
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularRedocView,
+    SpectacularSwaggerView,
+)
 from rest_framework import routers
 
-from ktbtracker.api.views import UserViewSet
+from ktbtracker.api.views import (
+    APIRootViewSet,
+    CandidateViewSet,
+    CycleViewSet,
+    LoginViewSet,
+    LogoutViewSet,
+    RequirementSetViewSet,
+    UserProfileViewSet,
+    UserViewSet,
+)
+
+app_name = "api"
 
 router = routers.DefaultRouter()
-router.register(r"users", UserViewSet)
+router.register(r"candidates", CandidateViewSet, basename="candidate")
+router.register(r"cycles", CycleViewSet, basename="cycle")
+router.register(r"login", LoginViewSet, basename="login")
+router.register(r"logout", LogoutViewSet, basename="logout")
+router.register(r"me", UserProfileViewSet, basename="user_me")
+router.register(r"requirementsets", RequirementSetViewSet, basename="requirementset")
+router.register(r"users", UserViewSet, basename="user")
 
 urlpatterns = [
     path("", include(router.urls)),
-    path("docs/", include("rest_framework.urls"))
+    path("auth/", include("rest_framework.urls")),
+    path("schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("schema/redoc/", SpectacularRedocView.as_view(), name="redoc"),
+    path(
+        "schema/swagger-ui/",
+        SpectacularSwaggerView.as_view(url_name="schema"),
+        name="swagger-ui",
+    ),
 ]
