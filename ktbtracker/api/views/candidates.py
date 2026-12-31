@@ -11,8 +11,10 @@ from ktbtracker.models import Candidate
 
 
 class CandidateViewSet(viewsets.ModelViewSet):
-    queryset = Candidate.objects.all()
     serializer_class = CandidateSerializer
+
+    def get_queryset(self):
+        return Candidate.objects.select_related("cycle", "user").all()
 
     @extend_schema(
         summary=_("Candidate - List"),

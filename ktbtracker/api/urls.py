@@ -1,4 +1,5 @@
 from django.urls import include, path
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
@@ -7,9 +8,9 @@ from drf_spectacular.views import (
 from rest_framework import routers
 
 from ktbtracker.api.views import (
-    APIRootViewSet,
     CandidateViewSet,
     CycleViewSet,
+    KTBTrackerAPIRootView,
     LoginViewSet,
     LogoutViewSet,
     RequirementSetViewSet,
@@ -19,7 +20,12 @@ from ktbtracker.api.views import (
 
 app_name = "api"
 
-router = routers.DefaultRouter()
+
+class KTBTrackerRouter(routers.DefaultRouter):
+    APIRootView = KTBTrackerAPIRootView
+    
+    
+router = KTBTrackerRouter()
 router.register(r"candidates", CandidateViewSet, basename="candidate")
 router.register(r"cycles", CycleViewSet, basename="cycle")
 router.register(r"login", LoginViewSet, basename="login")

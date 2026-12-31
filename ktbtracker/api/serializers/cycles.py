@@ -26,5 +26,5 @@ class CycleSerializer(BaseSerializer):
 
     def get_related(self, obj: Cycle):
         return {
-            "requirements": self.reverse("requirementset-detail", kwargs={"pk": obj.requirements_id}),
+            "requirements": self.reverse("api:requirementset-detail", kwargs={"pk": obj.requirements_id}),
         }

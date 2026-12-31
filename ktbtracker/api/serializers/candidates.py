@@ -5,10 +5,16 @@ from rest_framework import serializers
 
 from ktbtracker.models import Candidate
 
+from .accounts import UserSerializer
 from .base import BaseSerializer
+from .cycles import CycleSerializer
 
 
 class CandidateSerializer(BaseSerializer):
+    # -- ORM Relationships --
+    user = UserSerializer(read_only=True)
+    cycle = CycleSerializer(read_only=True)
+    
     class Meta:
         model = Candidate
         fields = (
@@ -37,10 +43,13 @@ class CandidateSerializer(BaseSerializer):
             "pre_exam_run",
             "pre_exam_sit_ups",
             "pre_exam_written",
+            # -- ORM Relationships --
+            "cycle",
+            "user",
         )
 
     def get_related(self, obj: Candidate):
         return {
-            "cycle": self.reverse("cycle-detail", kwargs={"pk": obj.cycle_id}),
-            "user": self.reverse("user-detail", kwargs={"pk": obj.user_id}),
+            "cycle": self.reverse("api:cycle-detail", kwargs={"pk": obj.cycle_id}),
+            "user": self.reverse("api:user-detail", kwargs={"pk": obj.user_id}),
         }

@@ -2,5 +2,5 @@ from .accounts import LoginViewSet, LogoutViewSet, UserProfileViewSet, UserViewS
 from .candidates import CandidateViewSet
 from .cycles import CycleViewSet
 from .requirementsets import RequirementSetViewSet
-from .root import APIRootViewSet
+from .root import KTBTrackerAPIRootView
 from .tracking import TrackingViewSet

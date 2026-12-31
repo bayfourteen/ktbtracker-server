@@ -1,5 +1,7 @@
-from rest_framework import viewsets
+from django.utils.translation import gettext_lazy as _
+from rest_framework import routers
 
 
-class APIRootViewSet(viewsets.ViewSet):
-    pass
+class KTBTrackerAPIRootView(routers.APIRootView):
+    def get_view_name(self):
+        return _("REST API")
